@@ -1,0 +1,546 @@
+[
+ {
+  "category": "store",
+  "content": "当店の営業時間は平日9:00〜20:00、土曜9:00〜19:00、日曜・祝日は10:00〜18:00です。処方箋受付は閉店30分前までです。Store hours: weekdays 9:00-20:00, Sat 9:00-19:00, Sun/holidays 10:00-18:00. Prescription intake closes 30 min before closing.",
+  "id": "KB-01",
+  "tags": [
+   "営業時間",
+   "何時",
+   "開店",
+   "閉店",
+   "hours",
+   "open",
+   "close",
+   "time"
+  ],
+  "title": "営業時間 Opening Hours"
+ },
+ {
+  "category": "store",
+  "content": "年末年始（12月31日〜1月3日）は休業します。お盆期間は短縮営業となる場合があります。最新情報は店頭掲示と公式サイトでご案内します。We are closed Dec 31 to Jan 3 for the New Year holidays.",
+  "id": "KB-02",
+  "tags": [
+   "年末年始",
+   "休み",
+   "休業",
+   "お盆",
+   "holiday",
+   "closed",
+   "new year"
+  ],
+  "title": "年末年始・休業日 Holiday Schedule"
+ },
+ {
+  "category": "prescription",
+  "content": "処方箋受付の流れ：1) 受付で処方箋と保険証、お薬手帳をお渡しください。2) 薬剤師が内容を確認し、必要に応じて医師へ疑義照会します。3) 調剤後、薬の説明をしてお渡しします。4) お会計。待ち時間の目安は10〜20分です。How prescription intake works: hand in your prescription, insurance card and medication notebook; the pharmacist checks, prepares, explains and you pay.",
+  "id": "KB-03",
+  "tags": [
+   "処方箋",
+   "受付",
+   "流れ",
+   "手順",
+   "prescription",
+   "process",
+   "intake",
+   "flow"
+  ],
+  "title": "処方箋受付の流れ Prescription Intake Process"
+ },
+ {
+  "category": "prescription",
+  "content": "処方箋の有効期限は、発行日を含めて4日以内です。期限を過ぎると調剤できませんので、期限内に薬局へお持ちください。期限切れの場合は医療機関で再発行が必要です。A prescription is valid for 4 days including the issue date.",
+  "id": "KB-04",
+  "tags": [
+   "処方箋",
+   "有効期限",
+   "4日",
+   "期限切れ",
+   "validity",
+   "expire",
+   "prescription"
+  ],
+  "title": "処方箋の有効期限 Prescription Validity"
+ },
+ {
+  "category": "prescription",
+  "content": "医療用医薬品は処方箋がなければ購入できません。処方箋なしで買えるのは一般用医薬品（OTC医薬品）と医薬部外品です。第1類医薬品は薬剤師の説明が必要です。Prescription-only medicines cannot be sold without a prescription. OTC medicines are available without one; Category 1 OTC requires pharmacist guidance.",
+  "id": "KB-05",
+  "tags": [
+   "処方箋なし",
+   "買える",
+   "医療用医薬品",
+   "OTC",
+   "without prescription",
+   "buy"
+  ],
+  "title": "処方箋なしで買える薬・買えない薬 Medicines Requiring a Prescription"
+ },
+ {
+  "category": "insurance",
+  "content": "健康保険証、マイナ保険証、後期高齢者医療被保険者証など各種公的保険に対応しています。処方箋調剤は保険適用となります。生活保護、労災、自賠責のご相談も受付で承ります。We accept national health insurance cards, My Number insurance cards and other public insurance for prescription dispensing.",
+  "id": "KB-06",
+  "tags": [
+   "保険証",
+   "保険適用",
+   "マイナ保険証",
+   "insurance",
+   "card",
+   "hoken"
+  ],
+  "title": "保険証と保険適用 Insurance Cards Accepted"
+ },
+ {
+  "category": "insurance",
+  "content": "高額療養費制度は、1か月の医療費自己負担が上限額を超えた場合に払い戻しが受けられる制度です。限度額適用認定証を提示すると窓口負担が上限までとなります。詳しい手続きは加入している保険者へご確認ください。一般情報であり、個別の金額は保険者により異なります。",
+  "id": "KB-07",
+  "tags": [
+   "高額療養費",
+   "限度額",
+   "払い戻し",
+   "自己負担",
+   "high-cost",
+   "refund",
+   "limit"
+  ],
+  "title": "高額療養費制度 High-Cost Medical Expense Benefit"
+ },
+ {
+  "category": "drug-pain",
+  "content": "一般用解熱鎮痛剤には、アセトアミノフェン系とNSAIDs（イブプロフェン、ロキソプロフェン等）系があります。成分により特徴が異なります。※これは一般情報です。どの薬が適するか、用量・用法は個人の状態により異なるため、必ず薬剤師・医師にご相談ください。空腹時の服用を避けるべき成分もあります。",
+  "id": "KB-08",
+  "tags": [
+   "解熱鎮痛剤",
+   "痛み止め",
+   "頭痛",
+   "発熱",
+   "pain reliever",
+   "fever",
+   "headache",
+   "acetaminophen",
+   "ibuprofen"
+  ],
+  "title": "解熱鎮痛剤の種類 Pain Relievers and Fever Reducers (General Info)"
+ },
+ {
+  "category": "drug-pain",
+  "content": "アセトアミノフェンは比較的胃への負担が少ないとされ、NSAIDsは炎症を抑える作用が強い一方で胃腸障害の注意が必要です。他の薬との重複（総合感冒薬にも鎮痛成分が含まれる場合）にも注意が必要です。※一般情報です。併用や選択については薬剤師・医師にご相談ください。",
+  "id": "KB-09",
+  "tags": [
+   "アセトアミノフェン",
+   "NSAIDs",
+   "イブプロフェン",
+   "ロキソプロフェン",
+   "違い",
+   "acetaminophen",
+   "nsaids",
+   "difference"
+  ],
+  "title": "アセトアミノフェンとNSAIDsの違い Acetaminophen vs NSAIDs"
+ },
+ {
+  "category": "drug-cold",
+  "content": "総合感冒薬は、発熱・鼻水・咳など複数の症状に対応する成分を組み合わせた薬です。眠気が出る成分を含むものがあります。症状が限られる場合は単一症状向けの薬が選ばれることもあります。※一般情報です。症状が重い・長引く場合は受診してください。用量や併用は薬剤師・医師にご相談ください。",
+  "id": "KB-10",
+  "tags": [
+   "風邪薬",
+   "感冒薬",
+   "鼻水",
+   "発熱",
+   "cold medicine",
+   "cold",
+   "flu"
+  ],
+  "title": "総合感冒薬 Cold Medicine (General Info)"
+ },
+ {
+  "category": "drug-cold",
+  "content": "咳止め薬には中枢性鎮咳成分のものと、痰を出しやすくする去痰成分のものがあります。喘息のある方は使えない成分があります。※一般情報です。咳が2週間以上続く場合は医療機関を受診してください。個別の選択は薬剤師・医師にご相談ください。",
+  "id": "KB-11",
+  "tags": [
+   "咳止め",
+   "咳",
+   "痰",
+   "去痰",
+   "cough",
+   "phlegm"
+  ],
+  "title": "咳止め・去痰薬 Cough Medicine"
+ },
+ {
+  "category": "drug-stomach",
+  "content": "胃の痛みや胸やけ向けには、胃酸を中和する制酸剤、胃酸の分泌を抑えるH2ブロッカー、胃粘膜を保護する成分の薬があります。他の薬の吸収に影響する場合があるため併用に注意が必要です。※一般情報です。痛みが続く・繰り返す場合は受診してください。用量は薬剤師・医師にご相談ください。",
+  "id": "KB-12",
+  "tags": [
+   "胃薬",
+   "胃痛",
+   "胸やけ",
+   "制酸剤",
+   "antacid",
+   "stomach",
+   "heartburn"
+  ],
+  "title": "胃薬・制酸剤 Antacids and Stomach Medicine"
+ },
+ {
+  "category": "drug-stomach",
+  "content": "整腸剤は乳酸菌などで腸内環境を整える薬、消化薬は食べ過ぎ・消化不良の症状を助ける薬です。下痢止めは原因により使わない方がよい場合があります。※一般情報です。血便や激しい腹痛がある場合はすぐに受診してください。個別の選択は薬剤師・医師にご相談ください。",
+  "id": "KB-13",
+  "tags": [
+   "整腸剤",
+   "消化薬",
+   "下痢",
+   "便秘",
+   "食べ過ぎ",
+   "digestive",
+   "diarrhea",
+   "stomach"
+  ],
+  "title": "整腸剤・消化薬 Digestive and Intestinal Medicine"
+ },
+ {
+  "category": "drug-allergy",
+  "content": "花粉症やアレルギー性鼻炎には抗ヒスタミン薬の内服薬、点鼻薬、点眼薬があります。成分により眠気の強さが異なります。※一般情報です。妊娠中・授乳中の方、他の薬を服用中の方は必ず薬剤師・医師にご相談ください。Antihistamines are used for hay fever and allergic rhinitis; some cause drowsiness.",
+  "id": "KB-14",
+  "tags": [
+   "花粉症",
+   "アレルギー",
+   "鼻炎",
+   "抗ヒスタミン",
+   "くしゃみ",
+   "allergy",
+   "hay fever",
+   "antihistamine",
+   "sneezing"
+  ],
+  "title": "アレルギー・花粉症の薬 Allergy and Hay Fever Medicine"
+ },
+ {
+  "category": "drug-eye",
+  "content": "目薬には、かゆみ向け（抗アレルギー）、疲れ目向け、ドライアイ向け、充血除去成分入りなどがあります。コンタクトレンズ装着時に使えないものがあります。開封後は清潔に保ち、使用期限を守ってください。※一般情報です。痛みや視力の変化がある場合は眼科を受診してください。 ※これは一般情報です。個別の判断は薬剤師・医師にご相談ください。",
+  "id": "KB-15",
+  "tags": [
+   "目薬",
+   "点眼",
+   "かゆみ",
+   "疲れ目",
+   "ドライアイ",
+   "eye drops",
+   "eyes",
+   "itchy"
+  ],
+  "title": "目薬 Eye Drops"
+ },
+ {
+  "category": "drug-skin",
+  "content": "虫刺されや湿疹のかゆみには、抗ヒスタミン成分やステロイド成分の塗り薬があります。ステロイドには強さのランクがあり、部位や症状により使い分けます。傷口や化膿している部位には使えないものがあります。※一般情報です。症状が広がる・治らない場合は皮膚科を受診してください。選択は薬剤師・医師にご相談ください。",
+  "id": "KB-16",
+  "tags": [
+   "塗り薬",
+   "かゆみ",
+   "虫刺され",
+   "湿疹",
+   "ステロイド",
+   "ointment",
+   "skin",
+   "itch",
+   "rash"
+  ],
+  "title": "塗り薬・かゆみ止め Skin Ointments"
+ },
+ {
+  "category": "drug-vitamin",
+  "content": "ビタミン剤やサプリメントは医薬品と相互作用する場合があります（例：ワルファリン服用中のビタミンKなど）。治療中の方は購入前に薬剤師へお知らせください。サプリメントは食品であり、病気を治すものではありません。※一般情報です。 ※これは一般情報です。個別の判断は薬剤師・医師にご相談ください。",
+  "id": "KB-17",
+  "tags": [
+   "ビタミン",
+   "サプリメント",
+   "栄養",
+   "vitamin",
+   "supplement"
+  ],
+  "title": "ビタミン剤・サプリメント Vitamins and Supplements"
+ },
+ {
+  "category": "store",
+  "content": "絆創膏、包帯、消毒液、ガーゼ、体温計、マスク、経口補水液などの救急用品を取り揃えています。家庭用救急セットのご相談も承ります。First-aid supplies such as bandages, disinfectant, gauze, thermometers, masks and oral rehydration drinks are available.",
+  "id": "KB-18",
+  "tags": [
+   "絆創膏",
+   "包帯",
+   "消毒",
+   "救急",
+   "マスク",
+   "体温計",
+   "first aid",
+   "bandage",
+   "mask"
+  ],
+  "title": "救急用品 First-Aid Supplies"
+ },
+ {
+  "category": "point-card",
+  "content": "当店のポイントカードは入会無料です。お買い物100円ごとに1ポイント貯まり、500ポイントで500円分のお買い物券と交換できます。処方箋調剤はポイント対象外です。Our free point card gives 1 point per 100 yen; 500 points can be exchanged for a 500-yen voucher. Prescriptions are excluded.",
+  "id": "KB-19",
+  "tags": [
+   "ポイント",
+   "カード",
+   "point card",
+   "points",
+   "voucher"
+  ],
+  "title": "ポイントカード Point Card"
+ },
+ {
+  "category": "delivery",
+  "content": "店舗から3km圏内は、3,000円以上のお買い物で当日配送が可能です（医薬品の一部は対面での説明が必要なため配送できない場合があります）。処方薬のお届けは薬剤師の電話説明とセットで対応できる場合がありますのでご相談ください。Home delivery is available within 3 km for orders over 3,000 yen; some medicines require in-person guidance.",
+  "id": "KB-20",
+  "tags": [
+   "配送",
+   "配達",
+   "届ける",
+   "デリバリー",
+   "delivery",
+   "shipping"
+  ],
+  "title": "配送サービス Delivery Service"
+ },
+ {
+  "category": "prescription",
+  "content": "LINE公式アカウントから処方箋の写真を送ると、来店前に調剤準備ができます。準備ができたら通知が届くので、待ち時間を短縮できます。原本の処方箋は来店時に必ずお持ちください。You can send a photo of your prescription via LINE so we can prepare it before your visit; bring the original when you come.",
+  "id": "KB-21",
+  "tags": [
+   "LINE",
+   "オンライン",
+   "写真",
+   "事前受付",
+   "online",
+   "line app",
+   "photo"
+  ],
+  "title": "LINE・オンライン処方箋受付 Online Prescription Submission"
+ },
+ {
+  "category": "prescription",
+  "content": "ジェネリック医薬品（後発医薬品）は、先発医薬品と有効成分・効果が同等で、価格が抑えられた薬です。処方箋に変更不可の指示がなければ、薬剤師と相談のうえ切り替えできます。自己負担の軽減につながる場合があります。Generic medicines contain the same active ingredients as brand-name ones at a lower price.",
+  "id": "KB-22",
+  "tags": [
+   "ジェネリック",
+   "後発医薬品",
+   "安い",
+   "generic",
+   "cheaper"
+  ],
+  "title": "ジェネリック医薬品 Generic Medicines"
+ },
+ {
+  "category": "prescription",
+  "content": "お薬手帳は、処方された薬の履歴を一冊で管理するための手帳です。重複投薬や飲み合わせのチェックに役立ち、災害時にも有用です。アプリ版お薬手帳も利用できます。来局時は毎回お持ちください。The medication notebook records your prescription history and helps pharmacists check for duplications and interactions.",
+  "id": "KB-23",
+  "tags": [
+   "お薬手帳",
+   "手帳",
+   "履歴",
+   "medication notebook",
+   "record",
+   "飲み忘れ",
+   "服薬管理",
+   "forgot dose",
+   "missed dose"
+  ],
+  "title": "お薬手帳 Medication Notebook"
+ },
+ {
+  "category": "safety",
+  "content": "薬は直射日光と高温多湿を避け、室温で保管してください。冷蔵が必要な薬（坐剤や一部の点眼薬など）は指示に従ってください。子供の手の届かない場所に保管し、他の容器への移し替えは避けてください。Store medicines at room temperature away from sunlight and humidity, out of children's reach. ※これは一般情報です。個別の判断は薬剤師・医師にご相談ください。",
+  "id": "KB-24",
+  "tags": [
+   "保管",
+   "保存",
+   "冷蔵",
+   "storage",
+   "store medicine",
+   "keep"
+  ],
+  "title": "薬の保管方法 How to Store Medicines"
+ },
+ {
+  "category": "safety",
+  "content": "使用期限切れの薬は効果や安全性が保証されません。当店では家庭の不要医薬品の回収相談を受け付けています。水道や燃えるゴミへの廃棄方法は自治体のルールに従ってください。Expired medicines are not guaranteed safe or effective; ask us about disposal. ※これは一般情報です。個別の判断は薬剤師・医師にご相談ください。",
+  "id": "KB-25",
+  "tags": [
+   "期限切れ",
+   "廃棄",
+   "捨てる",
+   "古い薬",
+   "expired",
+   "disposal",
+   "throw away"
+  ],
+  "title": "期限切れの薬の廃棄 Expired Medicine Disposal"
+ },
+ {
+  "category": "safety",
+  "content": "妊娠中・授乳中は多くの薬で使用可否の確認が必要です。市販薬でも自己判断で服用せず、必ず薬剤師・医師にご相談ください。当店では薬剤師が無料で相談を受け付けています。If you are pregnant or breastfeeding, always consult a pharmacist or doctor before taking any medicine, including OTC products.",
+  "id": "KB-26",
+  "tags": [
+   "妊娠",
+   "授乳",
+   "妊婦",
+   "pregnant",
+   "pregnancy",
+   "breastfeeding"
+  ],
+  "title": "妊娠中・授乳中の薬の注意 Pregnancy and Breastfeeding Caution"
+ },
+ {
+  "category": "safety",
+  "content": "子供は年齢・体重により用量が決まるため、大人用の薬を分割して使うことは避けてください。小児用の製剤があります。年齢制限のある成分（アスピリンなど）もあります。※個別の用量は薬剤師・医師に必ずご確認ください。Children's doses depend on age and weight; never split adult medicine for a child without professional advice. ※これは一般情報です。個別の判断は薬剤師・医師にご相談ください。",
+  "id": "KB-27",
+  "tags": [
+   "子供",
+   "小児",
+   "子ども",
+   "children",
+   "kids",
+   "child"
+  ],
+  "title": "子供の薬の注意 Children's Medicine Caution"
+ },
+ {
+  "category": "safety",
+  "content": "複数の医療機関から多くの薬が出ている場合、重複や飲み合わせの問題が起きやすくなります。お薬手帳を一冊にまとめ、かかりつけ薬剤師にご相談ください。残薬の整理もお手伝いします。Seniors taking many medicines should consult their regular pharmacist about duplications and interactions.",
+  "id": "KB-28",
+  "tags": [
+   "高齢者",
+   "多剤",
+   "たくさん薬",
+   "残薬",
+   "elderly",
+   "seniors",
+   "many medicines",
+   "polypharmacy",
+   "飲み忘れ",
+   "服薬管理",
+   "飲み忘れ対策"
+  ],
+  "title": "高齢者の多剤服用相談 Polypharmacy Consultation for Seniors"
+ },
+ {
+  "category": "safety",
+  "content": "薬同士、薬と食品（グレープフルーツなど）、薬とサプリメントの飲み合わせにより、効果が強くなったり弱くなったりする場合があります。新しい薬を始める際は、服用中の薬を薬剤師に必ずお伝えください。Drug interactions can occur with other medicines, foods and supplements; always tell the pharmacist what you are taking. ※これは一般情報です。個別の判断は薬剤師・医師にご相談ください。",
+  "id": "KB-29",
+  "tags": [
+   "飲み合わせ",
+   "相互作用",
+   "併用",
+   "グレープフルーツ",
+   "interaction",
+   "combine",
+   "grapefruit"
+  ],
+  "title": "飲み合わせ・相互作用 Drug Interactions"
+ },
+ {
+  "category": "safety",
+  "content": "抗ヒスタミン成分を含む風邪薬やアレルギー薬などは、眠気が出る場合があります。眠気が出る薬を服用した場合は、自動車の運転や危険な作業を避けてください。パッケージの注意書きを確認し、不明点は薬剤師にご相談ください。Some cold and allergy medicines cause drowsiness; do not drive after taking them.",
+  "id": "KB-30",
+  "tags": [
+   "眠気",
+   "運転",
+   "車",
+   "drowsiness",
+   "driving",
+   "sleepy",
+   "car"
+  ],
+  "title": "眠気と運転の注意 Drowsiness and Driving"
+ },
+ {
+  "category": "safety",
+  "content": "服用中のお酒（アルコール）は、薬の作用を強めたり、副作用のリスクを高める場合があります。特に睡眠薬、鎮痛剤、糖尿病の薬などでは注意が必要です。服用期間中は飲酒を控えることが一般的に推奨されます。※個別の判断は薬剤師・医師にご相談ください。Alcohol can strengthen drug effects and side effects; generally avoid drinking while on medication.",
+  "id": "KB-31",
+  "tags": [
+   "お酒",
+   "アルコール",
+   "飲酒",
+   "alcohol",
+   "beer",
+   "drinking"
+  ],
+  "title": "お酒と薬 Alcohol and Medicine"
+ },
+ {
+  "category": "store",
+  "content": "現金、各種クレジットカード、電子マネー、コード決済（PayPay等）に対応しています。処方箋調剤のお支払いにもカード・コード決済が使えます。We accept cash, credit cards, e-money and QR code payments including for prescriptions.",
+  "id": "KB-32",
+  "tags": [
+   "支払い",
+   "クレジットカード",
+   "現金",
+   "PayPay",
+   "payment",
+   "card",
+   "cash"
+  ],
+  "title": "支払い方法 Payment Methods"
+ },
+ {
+  "category": "store",
+  "content": "薬の飲み方、飲み合わせ、市販薬の選び方など、薬剤師への相談は無料です。購入しなくても相談できます。お気軽にカウンターへお声がけください。Consultations with our pharmacists are free, even if you do not buy anything.",
+  "id": "KB-33",
+  "tags": [
+   "相談",
+   "無料",
+   "薬剤師",
+   "consultation",
+   "free",
+   "pharmacist",
+   "ask"
+  ],
+  "title": "薬剤師への無料相談 Free Pharmacist Consultation"
+ },
+ {
+  "category": "store",
+  "content": "新型コロナ・インフルエンザの抗原検査キット（医療用・研究用があります）を取り扱っています。陽性時の対応や受診の目安については薬剤師がご案内します。※検査キットは診断を確定するものではありません。Antigen test kits for COVID-19 and influenza are available; they do not by themselves confirm a diagnosis.",
+  "id": "KB-34",
+  "tags": [
+   "検査キット",
+   "抗原検査",
+   "コロナ",
+   "インフルエンザ",
+   "test kit",
+   "antigen",
+   "covid"
+  ],
+  "title": "抗原検査キット Antigen Test Kits"
+ },
+ {
+  "category": "store",
+  "content": "店舗は駅から徒歩5分、提携駐車場が隣接しています（2,000円以上のお買い物で1時間無料）。ベビーカー・車椅子での来店も可能です。The store is a 5-minute walk from the station with adjacent partner parking (1 hour free with purchases over 2,000 yen).",
+  "id": "KB-35",
+  "tags": [
+   "アクセス",
+   "駐車場",
+   "駅",
+   "場所",
+   "access",
+   "parking",
+   "station",
+   "location"
+  ],
+  "title": "店舗アクセス・駐車場 Access and Parking"
+ },
+ {
+  "category": "prescription",
+  "content": "かかりつけ薬剤師は、あなたの薬の情報を一元管理し、24時間体制で相談に応じる薬剤師です。指名には同意書が必要です。飲み合わせのチェックや残薬調整など、継続的なサポートが受けられます。A regular (family) pharmacist manages all your medication information and provides ongoing support.",
+  "id": "KB-36",
+  "tags": [
+   "かかりつけ",
+   "薬剤師",
+   "指名",
+   "regular pharmacist",
+   "family pharmacist"
+  ],
+  "title": "かかりつけ薬剤師 Your Regular Pharmacist"
+ }
+]
