@@ -1,0 +1,13 @@
+# Visual identity shared with the personal site (blog-v2):
+# near-black background #050505, off-white text #F5F5F5,
+# blue accent (hero glow uses blue/violet/cyan), sans-serif type.
+[theme]
+base = "dark"
+primaryColor = "#3B82F6"
+backgroundColor = "#050505"
+secondaryBackgroundColor = "#101012"
+textColor = "#F5F5F5"
+font = "sans serif"
+
+[server]
+headless = true

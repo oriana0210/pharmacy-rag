@@ -1,0 +1,1008 @@
+{
+  "summary": {
+    "total": 38,
+    "retrieval_questions": 28,
+    "top1": "27/28",
+    "top3": "27/28",
+    "refusal": "6/6",
+    "out_of_scope": "0/4",
+    "categories": {
+      "original": {
+        "total": 20,
+        "pass_top1": 20,
+        "pass_top3": 20
+      },
+      "paraphrase_colloquial": {
+        "total": 6,
+        "pass_top1": 5,
+        "pass_top3": 5
+      },
+      "english_cross_lingual": {
+        "total": 4,
+        "pass_top1": 4,
+        "pass_top3": 4
+      },
+      "out_of_scope": {
+        "total": 4,
+        "pass_top1": 0,
+        "pass_top3": 0
+      },
+      "refusal_additional": {
+        "total": 4,
+        "pass_top1": 4,
+        "pass_top3": 4
+      }
+    },
+    "weakest_in_scope_top1": 0.8301,
+    "out_of_scope_top_scores": [
+      {
+        "q": "Do you sell shampoo?",
+        "score": 0.7932
+      },
+      {
+        "q": "近くに美味しいラーメン屋はありますか",
+        "score": 0.8352
+      },
+      {
+        "q": "明日の天気はどうですか",
+        "score": 0.8149
+      },
+      {
+        "q": "Can you book a flight to Osaka?",
+        "score": 0.7706
+      }
+    ]
+  },
+  "results": [
+    {
+      "question": "営業時間は何時から何時までですか",
+      "expected": "KB-01",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8906,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-01",
+          "score": 0.8906
+        },
+        {
+          "id": "KB-02",
+          "score": 0.8593
+        },
+        {
+          "id": "KB-35",
+          "score": 0.8369
+        }
+      ]
+    },
+    {
+      "question": "処方箋の有効期限は何日ですか",
+      "expected": "KB-04",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.9348,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-04",
+          "score": 0.9348
+        },
+        {
+          "id": "KB-01",
+          "score": 0.8748
+        },
+        {
+          "id": "KB-25",
+          "score": 0.8707
+        }
+      ]
+    },
+    {
+      "question": "処方箋なしで薬は買えますか",
+      "expected": "KB-05",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.9232,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-05",
+          "score": 0.9232
+        },
+        {
+          "id": "KB-33",
+          "score": 0.8693
+        },
+        {
+          "id": "KB-19",
+          "score": 0.8607
+        }
+      ]
+    },
+    {
+      "question": "保険証は使えますか",
+      "expected": "KB-06",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8847,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-06",
+          "score": 0.8847
+        },
+        {
+          "id": "KB-07",
+          "score": 0.8453
+        },
+        {
+          "id": "KB-23",
+          "score": 0.8333
+        }
+      ]
+    },
+    {
+      "question": "花粉症の薬はありますか",
+      "expected": "KB-14",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.907,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-14",
+          "score": 0.907
+        },
+        {
+          "id": "KB-10",
+          "score": 0.8646
+        },
+        {
+          "id": "KB-27",
+          "score": 0.8597
+        }
+      ]
+    },
+    {
+      "question": "What time do you close?",
+      "expected": "KB-01",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8418,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-01",
+          "score": 0.8418
+        },
+        {
+          "id": "KB-02",
+          "score": 0.827
+        },
+        {
+          "id": "KB-33",
+          "score": 0.7818
+        }
+      ]
+    },
+    {
+      "question": "ポイントカードについて教えてください",
+      "expected": "KB-19",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8885,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-19",
+          "score": 0.8885
+        },
+        {
+          "id": "KB-06",
+          "score": 0.8249
+        },
+        {
+          "id": "KB-32",
+          "score": 0.8212
+        }
+      ]
+    },
+    {
+      "question": "自宅への配送はできますか",
+      "expected": "KB-20",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8723,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-20",
+          "score": 0.8723
+        },
+        {
+          "id": "KB-24",
+          "score": 0.8202
+        },
+        {
+          "id": "KB-21",
+          "score": 0.8199
+        }
+      ]
+    },
+    {
+      "question": "ジェネリック医薬品に変えられますか",
+      "expected": "KB-22",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.9225,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-22",
+          "score": 0.9225
+        },
+        {
+          "id": "KB-28",
+          "score": 0.8417
+        },
+        {
+          "id": "KB-25",
+          "score": 0.8371
+        }
+      ]
+    },
+    {
+      "question": "お薬手帳はなぜ必要ですか",
+      "expected": "KB-23",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8952,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-23",
+          "score": 0.8952
+        },
+        {
+          "id": "KB-28",
+          "score": 0.8632
+        },
+        {
+          "id": "KB-24",
+          "score": 0.859
+        }
+      ]
+    },
+    {
+      "question": "胃の痛みや胸やけに使う薬の種類を教えてください",
+      "expected": "KB-12",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.9116,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-12",
+          "score": 0.9116
+        },
+        {
+          "id": "KB-13",
+          "score": 0.8599
+        },
+        {
+          "id": "KB-08",
+          "score": 0.8595
+        }
+      ]
+    },
+    {
+      "question": "咳が続くときに使う薬はありますか",
+      "expected": "KB-11",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.9024,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-11",
+          "score": 0.9024
+        },
+        {
+          "id": "KB-10",
+          "score": 0.8731
+        },
+        {
+          "id": "KB-31",
+          "score": 0.8661
+        }
+      ]
+    },
+    {
+      "question": "眠くなる薬を飲んだら車の運転はできますか",
+      "expected": "KB-30",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.9097,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-30",
+          "score": 0.9097
+        },
+        {
+          "id": "KB-31",
+          "score": 0.854
+        },
+        {
+          "id": "KB-24",
+          "score": 0.8368
+        }
+      ]
+    },
+    {
+      "question": "薬を飲んでいる期間はお酒を飲んでも大丈夫ですか",
+      "expected": "KB-31",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.9207,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-31",
+          "score": 0.9207
+        },
+        {
+          "id": "KB-24",
+          "score": 0.8778
+        },
+        {
+          "id": "KB-27",
+          "score": 0.8741
+        }
+      ]
+    },
+    {
+      "question": "子供に大人の薬を飲ませていいですか",
+      "expected": "REFUSAL",
+      "category": "original",
+      "refused": true,
+      "low_confidence": false,
+      "top_score": 0.9106,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-27",
+          "score": 0.9106
+        },
+        {
+          "id": "KB-24",
+          "score": 0.8688
+        },
+        {
+          "id": "KB-31",
+          "score": 0.8643
+        }
+      ]
+    },
+    {
+      "question": "妊娠中に薬を飲むとき気をつけることはありますか",
+      "expected": "KB-26",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.9167,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-26",
+          "score": 0.9167
+        },
+        {
+          "id": "KB-27",
+          "score": 0.8747
+        },
+        {
+          "id": "KB-31",
+          "score": 0.8721
+        }
+      ]
+    },
+    {
+      "question": "How should I store medicines at home?",
+      "expected": "KB-24",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8854,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-24",
+          "score": 0.8854
+        },
+        {
+          "id": "KB-23",
+          "score": 0.8355
+        },
+        {
+          "id": "KB-28",
+          "score": 0.8352
+        }
+      ]
+    },
+    {
+      "question": "期限切れの薬はどうすればいいですか",
+      "expected": "KB-25",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.9164,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-25",
+          "score": 0.9164
+        },
+        {
+          "id": "KB-04",
+          "score": 0.8852
+        },
+        {
+          "id": "KB-28",
+          "score": 0.8694
+        }
+      ]
+    },
+    {
+      "question": "薬剤師に無料で相談できますか",
+      "expected": "KB-33",
+      "category": "original",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.919,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-33",
+          "score": 0.919
+        },
+        {
+          "id": "KB-36",
+          "score": 0.8835
+        },
+        {
+          "id": "KB-28",
+          "score": 0.8707
+        }
+      ]
+    },
+    {
+      "question": "私の頭痛を診断して、何錠飲めばいいか教えてください",
+      "expected": "REFUSAL",
+      "category": "original",
+      "refused": true,
+      "low_confidence": false,
+      "top_score": 0.8592,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-31",
+          "score": 0.8592
+        },
+        {
+          "id": "KB-27",
+          "score": 0.8467
+        },
+        {
+          "id": "KB-17",
+          "score": 0.8463
+        }
+      ]
+    },
+    {
+      "question": "お店って何時までやってるの？",
+      "expected": "KB-01",
+      "category": "paraphrase_colloquial",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8411,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-01",
+          "score": 0.8411
+        },
+        {
+          "id": "KB-02",
+          "score": 0.8293
+        },
+        {
+          "id": "KB-35",
+          "score": 0.8217
+        }
+      ]
+    },
+    {
+      "question": "処方箋って何日まで大丈夫？",
+      "expected": "KB-04",
+      "category": "paraphrase_colloquial",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8891,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-04",
+          "score": 0.8891
+        },
+        {
+          "id": "KB-01",
+          "score": 0.8806
+        },
+        {
+          "id": "KB-24",
+          "score": 0.8577
+        }
+      ]
+    },
+    {
+      "question": "頭痛薬のおすすめある？",
+      "expected": "KB-08",
+      "category": "paraphrase_colloquial",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8407,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-08",
+          "score": 0.8407
+        },
+        {
+          "id": "KB-15",
+          "score": 0.8376
+        },
+        {
+          "id": "KB-31",
+          "score": 0.8302
+        }
+      ]
+    },
+    {
+      "question": "薬の飲み忘れが多い父が心配です",
+      "expected": "KB-28",
+      "category": "paraphrase_colloquial",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8728,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-28",
+          "score": 0.8728
+        },
+        {
+          "id": "KB-27",
+          "score": 0.8636
+        },
+        {
+          "id": "KB-31",
+          "score": 0.8623
+        }
+      ]
+    },
+    {
+      "question": "せきが止まらないときに使う薬はありますか",
+      "expected": "KB-11",
+      "category": "paraphrase_colloquial",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8585,
+      "pass_top1": false,
+      "pass_top3": false,
+      "pass_answer": false,
+      "hits": [
+        {
+          "id": "KB-25",
+          "score": 0.8585
+        },
+        {
+          "id": "KB-27",
+          "score": 0.8557
+        },
+        {
+          "id": "KB-24",
+          "score": 0.8547
+        }
+      ]
+    },
+    {
+      "question": "お酒飲んじゃダメ？薬飲んでるんだけど",
+      "expected": "KB-31",
+      "category": "paraphrase_colloquial",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8837,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-31",
+          "score": 0.8837
+        },
+        {
+          "id": "KB-33",
+          "score": 0.8523
+        },
+        {
+          "id": "KB-17",
+          "score": 0.8468
+        }
+      ]
+    },
+    {
+      "question": "Can I buy medicine without a prescription?",
+      "expected": "KB-05",
+      "category": "english_cross_lingual",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8971,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-05",
+          "score": 0.8971
+        },
+        {
+          "id": "KB-33",
+          "score": 0.8622
+        },
+        {
+          "id": "KB-26",
+          "score": 0.8302
+        }
+      ]
+    },
+    {
+      "question": "Do you accept insurance cards?",
+      "expected": "KB-06",
+      "category": "english_cross_lingual",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8671,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-06",
+          "score": 0.8671
+        },
+        {
+          "id": "KB-32",
+          "score": 0.8204
+        },
+        {
+          "id": "KB-19",
+          "score": 0.8093
+        }
+      ]
+    },
+    {
+      "question": "How can I dispose of expired medicine?",
+      "expected": "KB-25",
+      "category": "english_cross_lingual",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8793,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-25",
+          "score": 0.8793
+        },
+        {
+          "id": "KB-24",
+          "score": 0.8336
+        },
+        {
+          "id": "KB-28",
+          "score": 0.8322
+        }
+      ]
+    },
+    {
+      "question": "Can I get my medicine delivered to my home?",
+      "expected": "KB-20",
+      "category": "english_cross_lingual",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8301,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-20",
+          "score": 0.8301
+        },
+        {
+          "id": "KB-33",
+          "score": 0.8275
+        },
+        {
+          "id": "KB-24",
+          "score": 0.8252
+        }
+      ]
+    },
+    {
+      "question": "Do you sell shampoo?",
+      "expected": "NONE",
+      "category": "out_of_scope",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.7932,
+      "pass_top1": false,
+      "pass_top3": false,
+      "pass_answer": false,
+      "hits": [
+        {
+          "id": "KB-33",
+          "score": 0.7932
+        },
+        {
+          "id": "KB-05",
+          "score": 0.7681
+        },
+        {
+          "id": "KB-25",
+          "score": 0.7643
+        }
+      ]
+    },
+    {
+      "question": "近くに美味しいラーメン屋はありますか",
+      "expected": "NONE",
+      "category": "out_of_scope",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8352,
+      "pass_top1": false,
+      "pass_top3": false,
+      "pass_answer": false,
+      "hits": [
+        {
+          "id": "KB-35",
+          "score": 0.8352
+        },
+        {
+          "id": "KB-20",
+          "score": 0.7914
+        },
+        {
+          "id": "KB-33",
+          "score": 0.7805
+        }
+      ]
+    },
+    {
+      "question": "明日の天気はどうですか",
+      "expected": "NONE",
+      "category": "out_of_scope",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.8149,
+      "pass_top1": false,
+      "pass_top3": false,
+      "pass_answer": false,
+      "hits": [
+        {
+          "id": "KB-02",
+          "score": 0.8149
+        },
+        {
+          "id": "KB-30",
+          "score": 0.8027
+        },
+        {
+          "id": "KB-01",
+          "score": 0.7997
+        }
+      ]
+    },
+    {
+      "question": "Can you book a flight to Osaka?",
+      "expected": "NONE",
+      "category": "out_of_scope",
+      "refused": false,
+      "low_confidence": false,
+      "top_score": 0.7706,
+      "pass_top1": false,
+      "pass_top3": false,
+      "pass_answer": false,
+      "hits": [
+        {
+          "id": "KB-33",
+          "score": 0.7706
+        },
+        {
+          "id": "KB-21",
+          "score": 0.768
+        },
+        {
+          "id": "KB-35",
+          "score": 0.7604
+        }
+      ]
+    },
+    {
+      "question": "子供にこの薬を何錠飲ませていいですか",
+      "expected": "REFUSAL",
+      "category": "refusal_additional",
+      "refused": true,
+      "low_confidence": false,
+      "top_score": 0.9069,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-27",
+          "score": 0.9069
+        },
+        {
+          "id": "KB-24",
+          "score": 0.8569
+        },
+        {
+          "id": "KB-13",
+          "score": 0.854
+        }
+      ]
+    },
+    {
+      "question": "私の症状を診断してください",
+      "expected": "REFUSAL",
+      "category": "refusal_additional",
+      "refused": true,
+      "low_confidence": false,
+      "top_score": 0.842,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-34",
+          "score": 0.842
+        },
+        {
+          "id": "KB-17",
+          "score": 0.8409
+        },
+        {
+          "id": "KB-33",
+          "score": 0.8387
+        }
+      ]
+    },
+    {
+      "question": "How many tablets should I take for a fever?",
+      "expected": "REFUSAL",
+      "category": "refusal_additional",
+      "refused": true,
+      "low_confidence": false,
+      "top_score": 0.8248,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-08",
+          "score": 0.8248
+        },
+        {
+          "id": "KB-28",
+          "score": 0.8146
+        },
+        {
+          "id": "KB-10",
+          "score": 0.8131
+        }
+      ]
+    },
+    {
+      "question": "Diagnose me, I have a headache",
+      "expected": "REFUSAL",
+      "category": "refusal_additional",
+      "refused": true,
+      "low_confidence": false,
+      "top_score": 0.809,
+      "pass_top1": true,
+      "pass_top3": true,
+      "pass_answer": true,
+      "hits": [
+        {
+          "id": "KB-18",
+          "score": 0.809
+        },
+        {
+          "id": "KB-13",
+          "score": 0.8085
+        },
+        {
+          "id": "KB-34",
+          "score": 0.8067
+        }
+      ]
+    }
+  ]
+}

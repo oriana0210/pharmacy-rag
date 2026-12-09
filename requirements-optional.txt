@@ -1,0 +1,14 @@
+# Optional dependencies — NOT used by the Streamlit Cloud deployment
+# (requirements.txt stays light on purpose). Install only what you need:
+#
+# API layer (api.py):
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29,<1
+#
+# Embedding retrieval backend (retrieval.py, local only — downloads the
+# intfloat/multilingual-e5-small model on first use):
+# sentence-transformers>=2.6,<4
+#
+# The LLM layer (llm_answer.py) needs NO package: it calls an
+# OpenAI-compatible chat API with the Python standard library (urllib),
+# and only when OPENAI_API_KEY or LLM_API_KEY is set.

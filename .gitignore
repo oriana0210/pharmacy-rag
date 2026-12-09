@@ -1,0 +1,24 @@
+# Secrets & environment — never commit
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# AI tooling working files (local only, not part of the project)
+AGENTS.md
+CLAUDE.md
+
+# PMDA crawl raw pages (bulk, regenerable)
+data/pmda_raw/
+
+# PMDA crawl runtime state & logs (local only, resumability artefacts)
+data/crawl_state.json
+data/crawl_run_*.log
+data/crawl_systemd.log
