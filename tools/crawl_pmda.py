@@ -113,13 +113,18 @@ class BlockedError(Exception):
 
 
 class Fetcher:
+    """HTTP via the curl binary. Python's urllib stack gets its chunked
+    responses truncated by the egress proxy often enough to stall the
+    crawl (IncompleteRead); curl through the same proxy completes the
+    same pages reliably, so all fetching goes through it. The proxy is
+    picked up from the environment by curl itself."""
+
     def __init__(self, delay):
         self.delay = max(delay, MIN_DELAY)
         self.last = 0.0
-        self.cookies = CookieJar()
-        self.opener = urllib.request.build_opener(
-            urllib.request.HTTPCookieProcessor(self.cookies))
-        self.opener.addheaders = [("User-Agent", USER_AGENT)]
+        import tempfile
+        fd, self.cookie_file = tempfile.mkstemp(prefix="pmda_cookies_")
+        os.close(fd)
 
     def _wait(self):
         dt = time.time() - self.last
@@ -127,35 +132,72 @@ class Fetcher:
             time.sleep(self.delay - dt)
 
     def fetch(self, url, data=None, referer=None):
-        """GET (data=None) or POST; returns (status, text). Retries 5xx."""
+        """GET (data=None) or POST; returns (status, text). Retries 5xx
+        and transient network errors with backoff. HTTP 403/429 stay a
+        hard stop (BlockedError)."""
+        import subprocess, tempfile
         last_err = None
-        for attempt in range(3):
+        for attempt in range(4):
             self._wait()
-            req = urllib.request.Request(url, data=data)
+            body_fd, body_path = tempfile.mkstemp(prefix="pmda_body_")
+            os.close(body_fd)
+            hdr_fd, hdr_path = tempfile.mkstemp(prefix="pmda_hdr_")
+            os.close(hdr_fd)
+            cmd = ["curl", "-s", "-S", "--max-time", "60",
+                   "-A", USER_AGENT,
+                   "-b", self.cookie_file, "-c", self.cookie_file,
+                   "-D", hdr_path, "-o", body_path,
+                   "-w", "%{http_code}"]
             if referer:
-                req.add_header("Referer", referer)
+                cmd += ["-H", f"Referer: {referer}"]
+            data_path = None
+            if data is not None:
+                dfd, data_path = tempfile.mkstemp(prefix="pmda_post_")
+                with os.fdopen(dfd, "wb") as f:
+                    f.write(data)
+                cmd += ["--data-binary", "@" + data_path,
+                        "-H", "Content-Type: application/x-www-form-urlencoded"]
+            cmd.append(url)
             try:
-                resp = self.opener.open(req, timeout=60)
-                raw = resp.read()
+                proc = subprocess.run(cmd, capture_output=True, text=True,
+                                      timeout=90)
                 self.last = time.time()
-                charset = resp.headers.get_content_charset() or "utf-8"
-                return resp.status, raw.decode(charset, "replace")
-            except urllib.error.HTTPError as e:
-                self.last = time.time()
-                if e.code in (403, 429):
-                    raise BlockedError(f"HTTP {e.code} at {url}")
-                if 500 <= e.code < 600 and attempt < 2:
-                    last_err = e
-                    time.sleep(2 * (attempt + 1))
+                if proc.returncode != 0:
+                    raise OSError(
+                        f"curl exit {proc.returncode}: "
+                        f"{proc.stderr.strip()[:160]}")
+                status = int(proc.stdout.strip()[-3:])
+                if status in (403, 429):
+                    raise BlockedError(f"HTTP {status} at {url}")
+                if 500 <= status < 600 and attempt < 3:
+                    last_err = OSError(f"HTTP {status} at {url}")
+                    time.sleep(2 * (2 ** attempt))
                     continue
+                if status >= 400:
+                    raise OSError(f"HTTP {status} at {url}")
+                with open(hdr_path, encoding="utf-8", errors="replace") as f:
+                    headers = f.read()
+                m = re.search(r"charset=([\w\-]+)", headers, re.I)
+                charset = m.group(1) if m else "utf-8"
+                with open(body_path, "rb") as f:
+                    raw = f.read()
+                return status, raw.decode(charset, "replace")
+            except BlockedError:
                 raise
             except Exception as e:  # network error — backoff retry
                 self.last = time.time()
                 last_err = e
-                if attempt < 2:
-                    time.sleep(2 * (attempt + 1))
+                if attempt < 3:
+                    time.sleep(2 * (2 ** attempt))
                     continue
                 raise
+            finally:
+                for pth in (body_path, hdr_path, data_path):
+                    if pth:
+                        try:
+                            os.unlink(pth)
+                        except OSError:
+                            pass
         raise last_err
 
 
@@ -351,6 +393,15 @@ def enumerate_class(fetcher, state, class_code):
 
 
 def run_enumeration(fetcher, state, max_new_classes=None):
+    if max_new_classes == 0:
+        # Skip the top-page fetch entirely: it is only needed to discover
+        # classes, and a truncated response there used to kill resume runs
+        # before any product was fetched.
+        labels = dict(state["enumeration"].get("class_labels", {}))
+        print(f"[enumerate] skipped (--max-new-classes 0); "
+              f"{len(state['enumeration']['done_classes'])} classes "
+              f"already done", flush=True)
+        return labels
     _, top = fetcher.fetch(SEARCH_URL + "/")
     m = re.search(r'<select id="effectValue".*?</select>', top, re.S)
     options = [(v, re.sub(r"\s+", " ", t).strip())
@@ -521,7 +572,21 @@ def main(argv=None):
                     help="stop enumeration after this many NEW classes "
                          "(enumeration is resumable; 0 = skip enumeration "
                          "and crawl from the existing checkpoint)")
+    ap.add_argument("--shard-index", type=int, default=None,
+                    help="with --shard-count: crawl only products whose "
+                         "code hashes to this shard")
+    ap.add_argument("--shard-count", type=int, default=1)
+    ap.add_argument("--state-path", default=None,
+                    help="override crawl_state.json path (per-shard copy)")
+    ap.add_argument("--out-path", default=None,
+                    help="override products_full.jsonl path (per-shard)")
     args = ap.parse_args(argv)
+
+    global STATE_PATH, OUT_PATH
+    if args.state_path:
+        STATE_PATH = args.state_path
+    if args.out_path:
+        OUT_PATH = args.out_path
 
     os.makedirs(RAW_DIR, exist_ok=True)
     state = load_state()
@@ -562,6 +627,14 @@ def main(argv=None):
     if n_retry_fetch:
         print(f"[crawl] retrying {n_retry_fetch} failed_fetch product(s) "
               "from the previous run")
+    if args.shard_index is not None:
+        import zlib
+        before = len(todo)
+        todo = [p for p in todo
+                if zlib.crc32(p["code"].encode()) % args.shard_count
+                == args.shard_index]
+        print(f"[crawl] shard {args.shard_index}/{args.shard_count}: "
+              f"{len(todo)} of {before} products", flush=True)
     # Round-robin across efficacy classes so a limited batch is diverse
     # instead of exhausting the first class before touching the next.
     by_class = {}
