@@ -22,12 +22,11 @@ holds **4 hand-curated products** — Tylenol A (fever/pain), Gaster 10
 — and `data/products_full.jsonl` holds the crawler output
 (`tools/crawl_pmda.py`). `products.py` serves both together,
 deduplicated by PMDA product identity with the curated records taking
-precedence: **1,814 products served** in the snapshot committed with
-this README (487 of them mapped to a symptom category; the rest are
-searchable by product name via the agent tool and the API). The crawl
-is still running locally toward the full enumerated OTC universe of
-9,919 products (enumeration evidence: `docs/pmda-crawl-recon.md`), so
-the committed data file is a snapshot, not the final dataset. Every
+precedence: **9,352 products served** (4,387 of them mapped to a symptom category; the rest are
+searchable by product name via the agent tool and the API). The full crawl finished 2026-12-10:
+`data/products_full.jsonl` holds 9,351 crawled records out of the enumerated OTC universe of
+9,919 products (enumeration evidence: `docs/pmda-crawl-recon.md`); 499 products failed to parse
+and 69 were PDF-only inserts that were skipped, so 568 catalog entries produced no record. Every
 served record carries its PMDA source URL, its insert revision date
 where the source shows one, and the mandatory label **"transcribed
 from the official PMDA package insert — pharmacist review pending"**
