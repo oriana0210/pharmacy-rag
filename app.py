@@ -1,4 +1,4 @@
-"""Streamlit UI for Pharmacy Guide Japan — V5.
+"""Streamlit UI for Pharmacy Guide Japan — V5 + trilingual UI (2026-12-10).
 
 Product (docs/product-document.md): a fuzzy symptom-search tool for
 FOREIGN users in Japan. Primary flow: symptom input in the user's own
@@ -11,6 +11,20 @@ the official PMDA package inserts and always shown with the
 The original pharmacy Q&A (rag.answer) is the second tab; the third
 tab is the tool-calling agent (agent.py), whose visible tool trace is
 the demo artefact of that layer.
+
+Trilingual UI (2026-12-10): a language selector at the top of the page
+switches ALL chrome strings (i18n_ui.py — human-written JP/EN/ZH).
+When English or Chinese is selected, the official Japanese insert
+fields on the displayed product cards are machine translated
+(translate.py), shown FIRST, with the Japanese original attached below
+and the exact machine-translation notice on every translated card:
+the translation is for reference only, the Japanese PMDA original is
+authoritative. If translation is unavailable, the Japanese original is
+shown with an "translation unavailable" notice. Japanese mode shows
+the official original only. The pharmacist card is ALWAYS Japanese
+(it is shown to a Japanese pharmacist) with a one-line gloss in the
+selected language. Triage messages were already trilingual
+(triage.py) and are unchanged.
 
 Run locally:  streamlit run app.py
 Deploy:       Streamlit Community Cloud, main file = app.py (see README).
@@ -37,9 +51,11 @@ if st is None:
         print("Or the Q&A CLI: python3 rag.py \"処方箋なしで買えますか\"")
 else:
     from agent import run_agent
+    from i18n_ui import MT_NOTICE, MT_UNAVAILABLE, ui as ui_strings
     from products import load_products
     from rag import answer
-    from symptom import DISCLAIMER, symptom_search
+    from symptom import symptom_search
+    from translate import translate_text
 
     PMDA_PRODUCT_COUNT = len(load_products())
 
@@ -48,30 +64,54 @@ else:
     st.set_page_config(page_title="Pharmacy Guide Japan / 薬局ガイド",
                        page_icon="◎", layout="centered")
     apply_theme()
-    hero("For foreign users in Japan \u00b7 Symptom Search \u00b7 Reference Only",
-         "Pharmacy Guide Japan",
-         "在日外国人のための症状検索ツール / A symptom search tool for foreign "
-         "users in Japan. Type your symptoms in English, Chinese or Japanese "
-         "and see which categories of medicine are registered in Japan, where "
-         "they are obtained, and the official general information — as a "
-         "reference to prepare your visit to a pharmacy or hospital.")
 
-    st.warning(
-        "Reference only — not medical guidance. This tool does not diagnose "
-        "and does not recommend medicine for you. Always confirm with a "
-        "pharmacist or doctor. / 参考情報のみ：本ツールは診断や個別の推奨は"
-        "しません。必ず薬剤師・医師にご確認ください。")
+    # ------------------------------------------------------------------
+    # Language selector — top of the page. The choice is kept in
+    # session state; every string below comes from i18n_ui.UI[lang].
+    LANG_CHOICES = [("en", "English"), ("jp", "日本語"), ("zh", "中文")]
+    _labels = [label for _code, label in LANG_CHOICES]
+    if "ui_lang_choice" not in st.session_state:
+        st.session_state["ui_lang_choice"] = "English"
+    _choice = st.radio("Language / 言語 / 语言", _labels, horizontal=True,
+                       key="ui_lang_choice")
+    lang = dict((label, code) for code, label in LANG_CHOICES)[_choice]
+    st.session_state["ui_lang"] = lang
+    t = ui_strings(lang)
+
+    def tr_field(text):
+        """Render-ready version of one official Japanese text field.
+
+        Returns (display_text, status) where status is "original"
+        (Japanese mode, or empty text), "translated" (machine
+        translation succeeded) or "failed" (translation unavailable —
+        the Japanese original is returned, never an invented text).
+        """
+        if lang == "jp" or not text:
+            return text, "original"
+        translated = translate_text(text, lang)
+        if translated is None:
+            return text, "failed"
+        return translated, "translated"
+
+    def mt_notices(statuses):
+        """The mandatory notices for a block of tr_field() results:
+        the machine-translation notice when anything was translated,
+        and/or the unavailable notice when anything fell back."""
+        if "translated" in statuses:
+            st.caption(MT_NOTICE[lang])
+        if "failed" in statuses:
+            st.caption(MT_UNAVAILABLE)
+
+    hero(t["hero_eyebrow"], t["hero_title"], t["hero_subtitle"])
+    st.warning(t["warning"])
 
     tab_symptom, tab_qa, tab_agent = st.tabs([
-        "症状から探す / Symptom search",
-        "薬局サービス・薬の情報 / Pharmacy Q&A",
-        "Agent (tool calling)",
+        t["tab_symptom"], t["tab_qa"], t["tab_agent"],
     ])
 
     # ------------------------------------------------------------------
     with tab_symptom:
-        st.write("症状を自分の言葉で入力してください / Describe your "
-                 "symptoms in your own words / 用自己的话描述症状")
+        st.write(t["symptom_guide"])
 
         examples = [
             ("EN: headache + fever", "I have a headache and a fever"),
@@ -87,10 +127,10 @@ else:
                 st.session_state["symptom_input"] = text
 
         sq = st.text_input(
-            "症状 / Symptoms / 症状",
+            t["symptom_label"],
             key="symptom_input",
-            placeholder="例：I have a headache and a fever / 有点咳嗽 / 咳と痰が出ます")
-        if st.button("症状で検索 / Search by symptom", type="primary") and sq:
+            placeholder=t["symptom_placeholder"])
+        if st.button(t["symptom_search_button"], type="primary") and sq:
             result = symptom_search(sq)
             tri = result["triage"]
             if tri["level"] in ("EMERGENCY", "URGENT"):
@@ -100,87 +140,93 @@ else:
                 if tri["level"] == "CAUTION":
                     st.warning(tri["text"])
                 if not result["matched"]:
-                    st.info("該当する症状カテゴリが見つかりませんでした。"
-                            "薬剤師へ直接ご相談ください。 / No matching "
-                            "category found — please consult a pharmacist "
-                            "directly. / 未匹配到类别，请直接咨询药剂师。")
+                    st.info(t["no_match"])
                 for m in result["matched"]:
                     st.markdown('<div class="yh-card">', unsafe_allow_html=True)
                     st.markdown(
                         f"### {m['name']['jp']} / {m['name']['en']} / {m['name']['zh']}")
                     st.markdown(
-                        f"**渠道 / How to obtain:** "
-                        f"{m['how_to_obtain']['label']['en']} / "
-                        f"{m['how_to_obtain']['label']['zh']} / "
-                        f"{m['how_to_obtain']['label']['jp']}")
+                        f"**{t['how_to_obtain_label']}:** "
+                        f"{m['how_to_obtain']['label'][lang]}")
                     st.caption(
-                        f"If it gets worse / 悪化したら / 如加重："
-                        f"{m['how_to_obtain']['escalation']['en']} / "
-                        f"{m['how_to_obtain']['escalation']['jp']} / "
-                        f"{m['how_to_obtain']['escalation']['zh']}")
+                        f"{t['escalation_label']}: "
+                        f"{m['how_to_obtain']['escalation'][lang]}")
+                    entry_statuses = set()
                     for e in m["entries"]:
                         st.markdown(f"**[{e['id']}] {e['title']}**")
-                        st.write(e["content"])
+                        content, status = tr_field(e["content"])
+                        entry_statuses.add(status)
+                        st.write(content)
+                    mt_notices(entry_statuses)
                     for p in m.get("products", []):
                         st.markdown(
                             f"#### ◆ {p['name_jp']} / {p['name_en']} "
                             f"（{p['risk_class']}・{p['maker']}）")
                         if p["review_pending"]:
                             st.warning(p["review_label"])
-                        st.markdown(f"**効能・効果 / Indications:** {p['indications']}")
-                        st.markdown(f"**用法・用量（添付文書の記載）/ Label dosage:** {p['label_dosage_text']}")
-                        with st.expander("禁忌・注意・副作用（添付文書）/ Contraindications, cautions, side effects"):
-                            st.markdown(f"**してはいけないこと / Contraindications:** {p['contraindications']}")
-                            st.markdown(f"**使用上の注意 / Cautions:** {p['cautions']}")
-                            st.markdown(f"**副作用 / Side effects:** {p['side_effects']}")
-                            if p["interactions"]:
-                                st.markdown(f"**飲み合わせ / Interactions:** {p['interactions']}")
-                            st.markdown(f"**保管 / Storage:** {p['storage']}")
+                        statuses = set()
+                        indications, s = tr_field(p["indications"])
+                        statuses.add(s)
+                        st.markdown(f"**{t['field_indications']}:** {indications}")
+                        dosage, s = tr_field(p["label_dosage_text"])
+                        statuses.add(s)
+                        st.markdown(f"**{t['field_dosage']}:** {dosage}")
+                        with st.expander(t["field_more_title"]):
+                            for key, label_key in (
+                                    ("contraindications", "field_contraindications"),
+                                    ("cautions", "field_cautions"),
+                                    ("side_effects", "field_side_effects"),
+                                    ("interactions", "field_interactions"),
+                                    ("storage", "field_storage")):
+                                if key == "interactions" and not p["interactions"]:
+                                    continue
+                                value, s = tr_field(p[key])
+                                statuses.add(s)
+                                st.markdown(f"**{t[label_key]}:** {value}")
+                        if lang == "jp":
+                            st.caption(t["official_label"])
+                        else:
+                            with st.expander(t["original_label"]):
+                                st.markdown(f"**{ui_strings('jp')['field_indications']}:** {p['indications']}")
+                                st.markdown(f"**{ui_strings('jp')['field_dosage']}:** {p['label_dosage_text']}")
+                                st.markdown(f"**{ui_strings('jp')['field_contraindications']}:** {p['contraindications']}")
+                                st.markdown(f"**{ui_strings('jp')['field_cautions']}:** {p['cautions']}")
+                                st.markdown(f"**{ui_strings('jp')['field_side_effects']}:** {p['side_effects']}")
+                                if p["interactions"]:
+                                    st.markdown(f"**{ui_strings('jp')['field_interactions']}:** {p['interactions']}")
+                                st.markdown(f"**{ui_strings('jp')['field_storage']}:** {p['storage']}")
+                            mt_notices(statuses)
                         st.caption(
-                            f"出典 / Source (PMDA official package insert): "
-                            f"{p['pmda_source_url']} ・ 改訂 / Insert revision: "
+                            f"{t['source_label']}: "
+                            f"{p['pmda_source_url']} ・ "
+                            f"{t['insert_revision_label']}: "
                             f"{p['insert_date_display']}")
                     if m.get("products_total", 0) > len(m.get("products", [])):
-                        st.caption(
-                            f"このカテゴリの PMDA 製品は全 "
-                            f"{m['products_total']} 件 — 上位 "
-                            f"{len(m['products'])} 件を表示しています。 / "
-                            f"{m['products_total']} PMDA products in this "
-                            f"category — showing the first "
-                            f"{len(m['products'])}.")
-                    st.markdown("**薬剤師に見せる一言 / Show this to the pharmacist / 给药剂师看：**")
+                        st.caption(t["products_showing"].format(
+                            total=m["products_total"],
+                            shown=len(m["products"])))
+                    st.markdown(f"**{t['pharmacist_heading']}:**")
+                    st.caption(t["pharmacist_gloss"])
                     st.markdown(
                         f"<div style='font-size:1.7rem;line-height:1.5'>"
                         f"{m['pharmacist_card_jp']}</div>",
                         unsafe_allow_html=True)
                     st.markdown("</div>", unsafe_allow_html=True)
-                st.caption(DISCLAIMER)
-                st.caption(f"逐个产品的说明书数据：已收录 {PMDA_PRODUCT_COUNT} "
-                           "个 PMDA 官方产品（见上方 ◆ 卡片，均标注“药剂师"
-                           "审核未了”）；未映射到症状类别的产品可通过 Agent "
-                           "页签按名称检索。 / Per-product PMDA label data: "
-                           f"{PMDA_PRODUCT_COUNT} official products are "
-                           "included (◆ cards above, each labelled "
-                           "pharmacist-review-pending); products not mapped "
-                           "to a symptom category are searchable by name "
-                           "in the Agent tab.")
+                st.caption(t["disclaimer"])
+                st.caption(t["pmda_count_caption"].format(
+                    count=PMDA_PRODUCT_COUNT))
 
     # ------------------------------------------------------------------
     with tab_qa:
-        st.write("店舗サービスと一般用医薬品の一般情報を、知識ベースから出典付きで"
-                 "回答します。個別の診断・用量の相談には回答できません。 / "
-                 "Pharmacy-service and general drug-information questions, "
-                 "answered with citations. Personal diagnosis and dosage "
-                 "questions are refused by design.")
+        st.write(t["qa_guide"])
         mode_label = st.selectbox(
-            "検索方式 / Retrieval mode",
-            ["TF-IDF", "Auto (Embedding if available, else TF-IDF)"],
+            t["qa_mode_label"],
+            [t["qa_mode_tfidf"], t["qa_mode_auto"]],
             index=0)
-        mode = "auto" if mode_label.startswith("Auto") else "tfidf"
+        mode = "auto" if mode_label == t["qa_mode_auto"] else "tfidf"
 
-        q = st.text_input("質問を入力してください / Ask a question",
-                          placeholder="例：処方箋なしで買えますか")
-        if st.button("検索 / Search", type="primary") and q:
+        q = st.text_input(t["qa_label"], placeholder=t["qa_placeholder"])
+        if st.button(t["qa_search_button"], type="primary") and q:
             result = answer(q, mode=mode)
             tri = result.get("triage") or {}
             if result.get("backend"):
@@ -198,22 +244,15 @@ else:
 
     # ------------------------------------------------------------------
     with tab_agent:
-        st.write("ツール呼び出し（tool calling）のデモです。エージェントは "
-                 "triage_check → search_symptoms → get_pmda_products → "
-                 "get_kb_entry のツールを使い、呼び出しの軌跡（trace）を"
-                 "そのまま表示します。危険症状では triage_check 以外の"
-                 "ツールは一切呼ばれません。 / Tool-calling demo: the "
-                 "agent works through visible tools and shows its trace. "
-                 "Red-flag symptoms stop the run after triage_check — no "
-                 "other tool is called.")
+        st.write(t["agent_guide"])
         aq = st.text_input(
-            "質問 / Ask the agent",
+            t["agent_label"],
             key="agent_input",
-            placeholder="例：I have a headache and a fever, what can I get at a pharmacy?")
-        if st.button("エージェント実行 / Run agent", type="primary") and aq:
+            placeholder=t["agent_placeholder"])
+        if st.button(t["agent_run_button"], type="primary") and aq:
             ar = run_agent(aq)
             st.caption(f"planner: {ar['planner']} — {ar['planner_note']}")
-            st.markdown("**Tool trace**")
+            st.markdown(f"**{t['tool_trace_heading']}**")
             for i, s in enumerate(ar["trace"], 1):
                 st.markdown(
                     f"{i}. `{s['tool']}` {s['arguments']} → {s['result_summary']}")
@@ -229,11 +268,5 @@ else:
                 st.write(ar["answer"])
                 st.markdown("</div>", unsafe_allow_html=True)
 
-    with st.expander("安全ルール / Safety rules"):
-        st.write(
-            "- 症状入力は最初に危険症状のトリアージを通します。緊急・当日受診レベルでは薬の情報を一切表示しません。\n"
-            "- 症状検索の結果は「候補カテゴリ」であり、診断や推奨ではありません。\n"
-            f"- 回答・カードの医薬品情報は出典を必ず表示します。逐製品の添付文書データは PMDA 公式ページから転記した{PMDA_PRODUCT_COUNT}製品分を収録済みで、全て「薬剤師レビュー未了」ラベルと出典リンク付きで表示します。\n"
-            "- Agent タブでも同じ順序が強制されます：triage_check が最初に実行され、緊急・当日受診レベルでは他のツールを呼ばずに終了します。\n"
-            "- 診断・用量など個別の医療相談は安全のためお断りし、薬剤師・医師への相談をご案内します。"
-        )
+    with st.expander(t["safety_title"]):
+        st.write(t["safety_body"].format(count=PMDA_PRODUCT_COUNT))

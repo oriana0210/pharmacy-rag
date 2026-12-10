@@ -50,6 +50,31 @@ tool loop offline and is labelled as such everywhere. Every run
 returns the ordered tool trace — visible in the CLI, the API
 (`POST /agent-ask`) and the Streamlit "Agent (tool calling)" tab.
 
+**Trilingual UI + machine translation with disclaimer (2026-12-10).**
+A language selector at the top of the Streamlit app （日本語 / English /
+中文， default English) switches every UI string — hero, warning
+banner, tabs, guide text, input/button labels, product-card field
+labels, safety rules, captions — via the human-written dictionary in
+`i18n_ui.py`. Search results follow the selected language: Japanese
+mode shows the official PMDA insert text only （公式原文）; English /
+Chinese modes show a **machine translation first** (new module
+`translate.py`: pure-stdlib, provider chain Microsoft Edge translator
+→ MyMemory → Google gtx, in-memory cache, ~450-character
+sentence-boundary chunking, only the displayed products' non-empty
+fields are translated — never the whole 9,351-record dataset), with
+the Japanese original attached below each card and the exact notice
+on every translated card — ZH: “本段为机器翻译，仅供参考。药品信息以
+PMDA 日文原文为准。” / EN: "Machine translation — for reference only.
+The Japanese PMDA original is authoritative." If every provider
+fails, `translate_text` returns None (it never raises and never
+invents a translation) and the UI shows the Japanese original with a
+trilingual "translation unavailable" notice. The pharmacist
+communication card stays in Japanese in every mode (it is shown to a
+Japanese pharmacist), with a one-line gloss in the selected language.
+Triage messages were already trilingual and are unchanged. Unit tests
+with mocked providers: `tests/test_translate.py` (15 tests — fallback
+order, cache, chunking, failure-returns-None).
+
 ## Run the built product
 
 ```bash
