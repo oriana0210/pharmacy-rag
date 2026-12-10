@@ -219,18 +219,18 @@ else:
     # ------------------------------------------------------------------
     with tab_qa:
         st.write(t["qa_guide"])
-        mode_label = st.selectbox(
-            t["qa_mode_label"],
-            [t["qa_mode_tfidf"], t["qa_mode_auto"]],
-            index=0)
-        mode = "auto" if mode_label == t["qa_mode_auto"] else "tfidf"
-
+        # Retrieval is fixed to TF-IDF for end users: it is the
+        # measured-safe default (the low-confidence gate only works on
+        # TF-IDF scores; embedding regressed out-of-scope interception
+        # in the 2026-12-05 evaluation). The mode toggle and the
+        # backend caption were removed from the UI as developer jargon
+        # (user fix 2026-12-10); rag.answer() keeps the mode parameter
+        # and the API still reports the backend — only the user-facing
+        # controls are gone.
         q = st.text_input(t["qa_label"], placeholder=t["qa_placeholder"])
         if st.button(t["qa_search_button"], type="primary") and q:
-            result = answer(q, mode=mode)
+            result = answer(q, mode="tfidf")
             tri = result.get("triage") or {}
-            if result.get("backend"):
-                st.caption(f"backend: {result['backend']}")
             if tri.get("level") in ("EMERGENCY", "URGENT"):
                 st.error(result["text"])
             elif result["refused"]:
